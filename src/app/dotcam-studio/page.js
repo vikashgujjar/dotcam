@@ -4,40 +4,15 @@ import {
   motion,
   useScroll,
   useTransform,
-  useInView,
   useMotionValueEvent,
-  animate,
   AnimatePresence,
 } from "framer-motion";
-import { Heart, Sparkles, Users, Camera, Play, ArrowRight } from "lucide-react";
+import { Heart, Sparkles, Users, Camera, ArrowRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { FaInstagram } from "react-icons/fa";
 import TestimonialSection from "../component/Testimonial";
 import ContactSection from "../component/Contact";
-
-function Counter({ value, suffix = "", decimals = 0 }) {
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "30px" });
-  const [display, setDisplay] = useState(decimals ? (0).toFixed(decimals) : 0);
-
-  useEffect(() => {
-    if (!inView) return;
-    const controls = animate(0, value, {
-      duration: 0.1,
-      ease: "easeOut",
-      onUpdate: (v) => setDisplay(decimals ? v.toFixed(decimals) : Math.floor(v)),
-    });
-    return () => controls.stop();
-  }, [inView, value, decimals]);
-
-  return (
-    <span ref={ref}>
-      {display}
-      {suffix}
-    </span>
-  );
-}
 
 function ParallaxImage({ src, alt, className = "", speed = 10 }) {
   const ref = useRef(null);
@@ -63,84 +38,6 @@ function ParallaxImage({ src, alt, className = "", speed = 10 }) {
         />
       </motion.div>
     </motion.div>
-  );
-}
-
-function HorizontalGallery({ items }) {
-  const sectionRef = useRef(null);
-  const trackRef = useRef(null);
-  const [dims, setDims] = useState({ distance: items.length * 380, vh: 700 });
-  const [isDesktop, setIsDesktop] = useState(true);
-
-  useEffect(() => {
-    const mq = window.matchMedia("(min-width: 768px)");
-    const applyMQ = () => setIsDesktop(mq.matches);
-    applyMQ();
-    mq.addEventListener("change", applyMQ);
-    return () => mq.removeEventListener("change", applyMQ);
-  }, []);
-
-  useEffect(() => {
-    const update = () => {
-      const vw = window.innerWidth;
-      const vh = window.innerHeight;
-      const trackWidth = trackRef.current ? trackRef.current.scrollWidth : 0;
-      setDims({ distance: Math.max(trackWidth - vw, 0), vh });
-    };
-    update();
-    window.addEventListener("resize", update);
-    return () => window.removeEventListener("resize", update);
-  }, [isDesktop]);
-
-  const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start start", "end end"] });
-  const x = useTransform(scrollYProgress, [0, 1], [0, -dims.distance]);
-
-  if (!isDesktop) {
-    return (
-      <div className="no-scrollbar flex gap-4 overflow-x-auto snap-x snap-mandatory px-6 pb-2">
-        {items.map((item) => (
-          <div
-            key={item.src}
-            className="relative shrink-0 w-[78vw] h-[62vw] max-h-[420px] rounded-3xl overflow-hidden shadow-lg snap-center"
-          >
-            <Image src={item.src} alt={item.tag} fill sizes="80vw" className="object-cover" />
-            <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/60 to-transparent p-4">
-              <span className="text-white text-sm font-semibold tracking-wide uppercase">{item.tag}</span>
-            </div>
-          </div>
-        ))}
-      </div>
-    );
-  }
-
-  return (
-    <div ref={sectionRef} style={{ height: dims.vh + dims.distance }} className="relative">
-      <div className="sticky top-0 overflow-hidden flex items-center" style={{ height: dims.vh }}>
-        <motion.div ref={trackRef} style={{ x }} className="flex items-center gap-6 pl-6 md:pl-16">
-          {items.map((item, i) => (
-            <div
-              key={item.src}
-              className={`relative shrink-0 rounded-3xl overflow-hidden shadow-2xl ${
-                i % 2 === 0 ? "w-[38vw] h-[70vh]" : "w-[26vw] h-[52vh]"
-              }`}
-            >
-              <Image src={item.src} alt={item.tag} fill sizes="40vw" className="object-cover" />
-              <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/60 to-transparent p-6">
-                <span className="text-white text-sm font-semibold tracking-wide uppercase">{item.tag}</span>
-              </div>
-            </div>
-          ))}
-          <div className="shrink-0 w-[24vw] flex items-center justify-center pr-16">
-            <Link
-              href="/contact"
-              className="inline-flex items-center gap-2 bg-red-600 text-white px-6 py-3 rounded-full font-semibold hover:bg-red-700 transition whitespace-nowrap"
-            >
-              View Full Portfolio <ArrowRight size={18} />
-            </Link>
-          </div>
-        </motion.div>
-      </div>
-    </div>
   );
 }
 
@@ -354,43 +251,29 @@ export default function Banner() {
   const instaRowA = ["/img/1.webp", "/img/2.webp", "/img/3.webp", "/img/4.webp", "/img/5.webp"];
   const instaRowB = ["/img/tp-1.webp", "/img/tp-2.webp", "/img/tp-3.webp", "/img/details-2.webp", "/img/details-3.webp"];
 
-  const galleryItems = [
-    { src: "/img/cinema.webp", tag: "Cinematic Films" },
-    { src: "/img/details-2.webp", tag: "Portraits" },
-    { src: "/img/details-3.webp", tag: "Lifestyle" },
-    { src: "/img/8.webp", tag: "Pre-Wedding" },
-    { src: "/img/bd-2.webp", tag: "Maternity" },
-  ];
-
-  const stats = [
-    { num: 500, suffix: "+", label: "Shoots Delivered" },
-    { num: 50, suffix: "+", label: "Happy Couples" },
-    { num: 5, suffix: "", decimals: 1, label: "Client Rating" },
-  ];
-
   const services = [
     {
       icon: Heart,
       title: "Pre-Wedding Shoots",
-      desc: "Cinematic and romantic pre-wedding photography and films designed around your story, personality, and style.",
+      desc: "Before the vows, there's a whole language only you two speak. We catch it in a glance, a hand reaching, a laugh that needs no explanation.",
       img: "/img/wedding.webp",
     },
     {
       icon: Sparkles,
       title: "Maternity Shoots",
-      desc: "Elegant and emotional maternity photography that beautifully preserves one of the most meaningful chapters of your life.",
+      desc: "You've never seen your baby's face, yet you know the hour they like to kick. We photograph the quiet days when you're already getting to know each other.",
       img: "/img/beauty.avif",
     },
     {
       icon: Users,
       title: "Model Portfolios",
-      desc: "Professional portfolio shoots created to showcase your confidence, personality, expressions, and versatility in front of the camera.",
+      desc: "Your eyes can hold a gaze or give away a laugh. We follow those small changes and build a portfolio full of different moods, all of them yours.",
       img: "/img/tp-1.webp",
     },
     {
       icon: Camera,
       title: "Creative Portraits & Lifestyle",
-      desc: "From personal branding to fashion-inspired portraits, we create polished imagery made to stand out.",
+      desc: "You have a beauty all your own. It shows in the way you carry yourself and the spark in your eyes when you talk about what you love. Our portraits let you see it, too.",
       img: "/img/8.webp",
     },
   ];
@@ -418,7 +301,7 @@ export default function Banner() {
               Your Story, <span className="text-red-600">Beautifully</span> Framed.
             </h2>
             <p className="mt-6 text-base md:text-lg font-bold leading-relaxed text-neutral-600 max-w-xl">
-              Dotcam turns real moments into beautiful visual stories. From celebrating love to capturing confidence, personality, and the journey of motherhood, we create photographs and films that feel natural, stylish, and truly yours.
+              Maternity and pre-wedding shoots are at the heart of Dotcam Studio. We also capture weddings in photos and films and create professional portraits that feel like you.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-4">
@@ -428,24 +311,8 @@ export default function Banner() {
               >
                 Book a Session <ArrowRight size={18} />
               </Link>
-              <a
-                href="#showreel"
-                className="inline-flex items-center gap-2 text-neutral-900 font-semibold px-2 py-3 hover:text-red-600 transition"
-              >
-                <Play size={18} className="text-red-600" /> Watch Showreel
-              </a>
             </div>
 
-            <div className="mt-12 grid grid-cols-3 gap-6 max-w-md">
-              {stats.map((s) => (
-                <div key={s.label}>
-                  <p className="text-2xl md:text-3xl font-extrabold text-neutral-900">
-                    <Counter value={s.num} suffix={s.suffix} decimals={s.decimals} />
-                  </p>
-                  <p className="text-xs md:text-sm text-neutral-500">{s.label}</p>
-                </div>
-              ))}
-            </div>
           </motion.div>
 
           <motion.div
@@ -491,16 +358,22 @@ export default function Banner() {
             >
               <p className="text-sm tracking-widest text-red-600 font-semibold mb-4">OUR PHILOSOPHY</p>
               <h3 className="text-3xl md:text-4xl font-extrabold text-neutral-900 leading-tight">
-                We believe every frame should feel like a memory you can walk back into.
+                The little things bring you back.
               </h3>
+              <blockquote className="mt-6 border-l-4 border-red-600 pl-4 max-w-md">
+                <p className="text-lg md:text-xl italic text-neutral-800">
+                  &ldquo;To me, photography is an art of observation.&rdquo;
+                </p>
+                <footer className="mt-2 text-sm font-semibold text-neutral-500">— Elliott Erwitt</footer>
+              </blockquote>
               <p className="mt-6 text-base md:text-lg leading-relaxed text-neutral-600 max-w-md">
-                From celebrating love to capturing confidence, personality, and the journey of motherhood — every shoot is treated as a story worth telling well.
+                A hand on your bump. A glance before the vows. A laugh between poses. At Dotcam Studio, we look for the little things that make a photograph or film feel like you.
               </p>
               <Link
                 href="/contact"
                 className="mt-8 inline-flex items-center gap-2 text-red-600 font-semibold hover:gap-3 transition-all"
               >
-                Start your story <ArrowRight size={16} />
+                Plan your shoot <ArrowRight size={16} />
               </Link>
             </motion.div>
           </div>
@@ -526,26 +399,6 @@ export default function Banner() {
             />
           </div>
         </div>
-      </section>
-
-      {/* Gallery — horizontal scroll reveal */}
-      <section id="gallery" className="py-12 pb-0! md:py-14 bg-[#faf8f6]">
-        <div className="container mx-auto px-6">
-          <motion.div
-            variants={fadeUp}
-            initial="hidden"
-            whileInView="show"
-            viewport={{ once: true, margin: "-80px" }}
-            className="mb-4"
-          >
-            <p className="text-sm tracking-widest text-red-600 font-semibold mb-2">PORTFOLIO</p>
-            <h3 className="text-3xl md:text-4xl font-extrabold text-neutral-900">Recent Work</h3>
-            <p className="mt-3 text-sm text-neutral-500 md:hidden">Swipe to explore →</p>
-            <p className="mt-3 text-sm text-neutral-500 hidden md:block">Keep scrolling to explore →</p>
-          </motion.div>
-        </div>
-
-        <HorizontalGallery items={galleryItems} />
       </section>
 
       {/* Services */}
@@ -586,16 +439,19 @@ export default function Banner() {
           >
             <p className="text-sm tracking-widest text-red-500 font-semibold mb-3">BEHIND THE LENS</p>
             <h3 className="text-3xl md:text-4xl font-extrabold text-white mb-6">
-              See Our Studio In Motion
+              It starts with a conversation.
             </h3>
+            <p className="text-base md:text-lg leading-relaxed text-neutral-400 mb-4">
+              You tell us what this moment means to you. We shape the light, guide you into place, and keep the camera ready for the smile that comes between poses.
+            </p>
             <p className="text-base md:text-lg leading-relaxed text-neutral-400 mb-8">
-              A glimpse into how we plan, shoot, and craft every story — from concept to the final frame. Scroll to play it back, frame by frame.
+              Scroll to see it unfold, frame by frame.
             </p>
             <Link
               href="/contact"
               className="inline-flex items-center gap-2 bg-red-600 text-white px-6 py-3 rounded-full font-semibold hover:bg-red-700 transition"
             >
-              Start Your Shoot <ArrowRight size={18} />
+              Plan Your Shoot <ArrowRight size={18} />
             </Link>
           </motion.div>
         </div>

@@ -152,7 +152,7 @@ export default function Footer({ light = false }) {
           whileInView="show"
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.8, ease: "easeInOut", delay: 0.6 }}
-          className={`text-4xl lg:text-8xl font-extrabold relative z-50 p-5 text-white ${
+          className={`text-[clamp(1.25rem,6vw,5.25rem)] whitespace-nowrap font-extrabold relative z-50 p-5 text-white ${
             light ? "drop-shadow-[0_2px_12px_rgba(0,0,0,0.55)]" : "text-shadow-red"
           }`}
         >

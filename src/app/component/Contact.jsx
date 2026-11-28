@@ -86,10 +86,10 @@ const serviceOptions = [
 ];
 
 const socialServiceOptions = [
-  { icon: Palette, label: "Branding" },
-  { icon: Megaphone, label: "Social Media" },
-  { icon: Camera, label: "Content" },
-  { icon: Rocket, label: "Advertising" },
+  { icon: Palette, label: "Branding", desc: "Give my brand a look and a voice." },
+  { icon: Megaphone, label: "Social Media", desc: "Build a community around my business." },
+  { icon: Camera, label: "Photo & Video", desc: "Show people what I do." },
+  { icon: Rocket, label: "Advertising", desc: "Reach my next customer." },
 ];
 
 const productionsServiceOptions = [
@@ -358,7 +358,7 @@ function SocialContact() {
             Let&rsquo;s Build Your Next Campaign
           </h1>
           <p className="mt-3 text-base md:text-lg font-semibold leading-relaxed text-black/70">
-            Tell us about your brand and we&rsquo;ll get back to you with a plan.
+            Tell us what you do and who you&rsquo;d love to reach. We&rsquo;ll help you build a plan that gives people a reason to remember your brand.
           </p>
         </div>
 
@@ -366,7 +366,7 @@ function SocialContact() {
           {/* Info panel */}
           <div className="lg:col-span-5 bg-black text-white p-8 md:p-10 flex flex-col justify-between">
             <div>
-              <h3 className="text-2xl font-black uppercase mb-6">Contact Info</h3>
+              <h3 className="text-2xl font-black uppercase mb-6">Let&rsquo;s Talk</h3>
               <div className="space-y-6">
                 <div className="flex items-start gap-4">
                   <span className="w-10 h-10 bg-white/10 flex items-center justify-center shrink-0">
@@ -374,8 +374,8 @@ function SocialContact() {
                   </span>
                   <div>
                     <p className="text-sm text-white/60 uppercase tracking-wide">Email</p>
-                    <Link href="mailto:Info@dotcam.ca" className="font-bold">
-                      Info@dotcam.ca
+                    <Link href="mailto:info@dotcam.ca" className="font-bold">
+                      info@dotcam.ca
                     </Link>
                   </div>
                 </div>
@@ -396,7 +396,7 @@ function SocialContact() {
                   </span>
                   <div>
                     <p className="text-sm text-white/60 uppercase tracking-wide">Address</p>
-                    <p className="font-bold">Vancouver, BC Canada</p>
+                    <p className="font-bold">Vancouver, BC, Canada</p>
                   </div>
                 </div>
               </div>
@@ -445,11 +445,11 @@ function SocialContact() {
                     exit={{ opacity: 0, x: -20 }}
                     transition={{ duration: 0.3 }}
                   >
-                    <h3 className="text-xl font-black uppercase mb-1">What do you need?</h3>
-                    <p className="text-sm text-neutral-500 mb-6">Pick a service to get started.</p>
+                    <h3 className="text-xl font-black uppercase mb-1">What would you like to do first?</h3>
+                    <p className="text-sm text-neutral-500 mb-6">Pick the goal that sounds like you.</p>
 
                     <div className="grid grid-cols-2 gap-4">
-                      {socialServiceOptions.map(({ icon: Icon, label }) => (
+                      {socialServiceOptions.map(({ icon: Icon, label, desc }) => (
                         <button
                           key={label}
                           type="button"
@@ -459,7 +459,10 @@ function SocialContact() {
                           <span className="w-10 h-10 bg-black group-hover:bg-red-600 flex items-center justify-center transition-colors">
                             <Icon size={18} className="text-white" />
                           </span>
-                          <span className="font-black uppercase">{label}</span>
+                          <span>
+                            <span className="block font-black uppercase">{label}</span>
+                            <span className="block mt-1 text-sm font-medium text-neutral-600">{desc}</span>
+                          </span>
                         </button>
                       ))}
                     </div>
@@ -469,7 +472,7 @@ function SocialContact() {
                       onClick={() => setStep(2)}
                       className="mt-6 text-sm font-bold uppercase tracking-wide text-neutral-500 hover:text-red-600 transition inline-flex items-center gap-1"
                     >
-                      Or just send a message <ArrowRight size={14} />
+                      Have something else in mind? Send us a message <ArrowRight size={14} />
                     </button>
                   </motion.div>
                 ) : (

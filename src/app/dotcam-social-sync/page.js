@@ -70,32 +70,32 @@ export default function Banner() {
     {
       icon: Palette,
       title: "Branding & Creative Direction",
-      desc: "Brand identity, visual style, campaign concepts, and a consistent voice for your business.",
+      desc: "We design your logo, shape your visual style, and find the words that sound like you. The goal is a brand people recognize before they read the name.",
     },
     {
       icon: Megaphone,
       title: "Social Media Management",
-      desc: "Strategy, content planning, posting, captions, reels, and ongoing management across every platform.",
+      desc: "We plan your posts, write your captions, and keep the conversation going. When someone replies, they hear your voice.",
     },
     {
       icon: Camera,
       title: "Photo & Video Production",
-      desc: "Professional photography, promo videos, reels, and branded content produced for your audience.",
+      desc: "The hands behind your product. The face behind your name. We shoot photos, reels, and brand films that bring people closer to your business.",
     },
     {
       icon: Rocket,
-      title: "Meta & Google Advertising",
-      desc: "Campaign ideas, ad copy, creative production, and campaign management in one strategy.",
+      title: "Meta & Google Ads",
+      desc: "Some customers discover you while scrolling. Others are already searching. We create, run, and refine ads for both.",
     },
     {
       icon: Globe,
-      title: "Website & Digital Presence",
-      desc: "Modern business websites designed to make your brand look professional and ready to grow.",
+      title: "Websites & Digital Presence",
+      desc: "When curiosity turns into a click, give it somewhere to go. We build websites that show people what you do and make it easy to take the next step.",
     },
     {
       icon: Clapperboard,
-      title: "Pre to Post-Production",
-      desc: "Concept, script, shoot, edit, publish, promote — we manage the full creative pipeline.",
+      title: "End-to-End Production",
+      desc: "Bring us the idea, even if it's just a line in your notes. We take it through scripting, shooting, editing, publishing, and promotion.",
     },
   ];
 
@@ -127,14 +127,14 @@ export default function Banner() {
               <span className="text-black">Built To Be Seen.</span>
             </h2>
             <p className="mt-8 max-w-xl text-base md:text-lg font-semibold leading-relaxed text-black/80">
-              Where creativity meets growth — branding, content, and campaigns designed around your business goals.
+              From your logo to your latest video, every detail should feel like you. We build websites, shoot videos, and manage your social media to help your business reach new customers. We also manage celebrities and their personal brands.
             </p>
             <div className="mt-10 flex flex-wrap items-center gap-4">
               <Link
                 href="/contact"
                 className="inline-flex items-center gap-2 bg-black text-white px-7 py-3 font-bold uppercase tracking-wide hover:bg-neutral-900 transition"
               >
-                Start Your Strategy <ArrowRight size={18} />
+                Let&rsquo;s Build Your Brand <ArrowRight size={18} />
               </Link>
               <a
                 href="https://www.instagram.com/dotcam_social_sync?igsh=MWJkYzhiNXFuMTFoZQ%3D%3D&utm_source=qr"
@@ -163,8 +163,11 @@ export default function Banner() {
               variants={fadeUp}
               className="col-span-2 row-span-1 md:row-span-2 bg-black flex flex-col justify-center p-6 md:p-10"
             >
-              <p className="text-2xl md:text-4xl font-black uppercase leading-tight text-white">
-                We create content that stops the scroll.
+              <p className="text-2xl md:text-5xl font-black uppercase leading-tight text-white">
+                From Scroll to Spark
+              </p>
+              <p className="mt-3 md:mt-5 text-sm md:text-lg font-semibold leading-relaxed text-white/70 max-w-lg">
+                Give the scroll a reason to stop. Give the conversation a reason to start.
               </p>
             </motion.div>
 
@@ -173,9 +176,9 @@ export default function Banner() {
             </motion.div>
 
             <motion.div variants={fadeUp} className="bg-white text-black flex flex-col justify-between p-5 md:p-6">
-              <p className="text-xs font-bold tracking-widest uppercase text-red-600">Quick Tip</p>
-              <p className="text-lg md:text-xl font-black uppercase leading-tight">
-                Consistency beats virality.
+              <p className="text-xs font-bold tracking-widest uppercase text-red-600">A Name Worth Passing On</p>
+              <p className="text-base md:text-xl font-black uppercase leading-tight">
+                Be the brand people send to a friend.
               </p>
             </motion.div>
 
@@ -192,7 +195,7 @@ export default function Banner() {
             </motion.div>
 
             <motion.div variants={fadeUp} className="relative">
-              <DuotonePhoto src="/img/tp-1.webp" alt="Dotcam Social Sync photography" className="w-full h-full" label="Photography" />
+              <DuotonePhoto src="/img/tp-1.webp" alt="Dotcam Social Sync product photography" className="w-full h-full" label="Product Photography" />
             </motion.div>
 
             <motion.div
@@ -263,8 +266,8 @@ export default function Banner() {
             viewport={{ once: true, margin: "-80px" }}
             className="max-w-2xl mb-14"
           >
-            <p className="text-sm tracking-widest text-red-600 font-bold uppercase mb-3">Everything Your Brand Needs</p>
-            <h3 className="text-3xl md:text-5xl font-black uppercase leading-tight">Full-service growth, under one roof.</h3>
+            <p className="text-sm tracking-widest text-red-600 font-bold uppercase mb-3">What We Do at Dotcam Social Sync</p>
+            <h3 className="text-3xl md:text-5xl font-black uppercase leading-tight">Be the name they pass on.</h3>
           </motion.div>
 
           <motion.div

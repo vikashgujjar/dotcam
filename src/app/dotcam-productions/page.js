@@ -62,50 +62,6 @@ function FilmGrain({ className = "" }) {
   );
 }
 
-function FilmStripGallery({ items }) {
-  const sprockets = Array.from({ length: 40 });
-
-  return (
-    <div className="relative">
-      <div className="flex gap-3 mb-3 overflow-hidden">
-        {sprockets.map((_, i) => (
-          <span key={i} className="w-2.5 h-2.5 rounded-[2px] bg-white/10 shrink-0" />
-        ))}
-      </div>
-
-      <div className="flex gap-5 md:gap-8 overflow-x-auto no-scrollbar snap-x snap-mandatory pb-2">
-        {items.map((item, i) => (
-          <div key={item.src} className="group relative shrink-0 w-[68vw] sm:w-64 md:w-80 snap-center">
-            <div className="relative aspect-3/4 bg-neutral-950 overflow-hidden ring-1 ring-white/10">
-              <Image
-                src={item.src}
-                alt={item.alt}
-                fill
-                sizes="(max-width: 768px) 70vw, 320px"
-                className="object-contain transition-transform duration-500 group-hover:scale-105"
-              />
-              <div className="absolute inset-0 ring-1 ring-inset ring-white/5" />
-            </div>
-            <div className="flex items-center justify-between mt-3 px-1">
-              <span className="text-xs font-mono text-white/30">{String(i + 1).padStart(2, "0")}</span>
-              <span className="text-xs font-semibold tracking-widest uppercase text-white">
-                <span className="text-red-600">— </span>
-                {item.label}
-              </span>
-            </div>
-          </div>
-        ))}
-      </div>
-
-      <div className="flex gap-3 mt-3 overflow-hidden">
-        {sprockets.map((_, i) => (
-          <span key={i} className="w-2.5 h-2.5 rounded-[2px] bg-white/10 shrink-0" />
-        ))}
-      </div>
-    </div>
-  );
-}
-
 function ProductionsShowcase({ items }) {
   const [active, setActive] = useState(0);
 
@@ -288,37 +244,37 @@ export default function Banner() {
   const heroScale = useTransform(heroProgress, [0, 1], [1, 1.15]);
   const heroOpacity = useTransform(heroProgress, [0, 0.8], [1, 0]);
 
-  const marqueeItems = ["MUSIC VIDEOS", "FILM PRODUCTION", "MUSIC PRODUCTION", "TALENT MANAGEMENT", "ENTERTAINMENT"];
+  const marqueeItems = ["MUSIC VIDEOS", "FILM PRODUCTION", "MUSIC PRODUCTION & RECORDING", "TALENT MANAGEMENT", "ENTERTAINMENT"];
 
   const productions = [
     {
       icon: Film,
       title: "Music Videos",
-      desc: "Concept development, creative direction, pre-production, filming, editing, colour, and post-production — creating music videos with a distinctive cinematic identity.",
+      desc: "Give your listeners a scene they'll picture every time the chorus hits. We direct, shoot, and edit music videos around your sound and the way you perform.",
       img: "/img/details-2.webp",
     },
     {
       icon: Music,
-      title: "Music Production",
-      desc: "Creative music development and production designed to give artists and projects their own sound and character.",
+      title: "Music Production & Recording",
+      desc: "Bring us the melody on your phone. In our music studio, we build the arrangement, record your vocals, and mix a track you're proud to release.",
       img: "/img/sp-f-1.webp",
     },
     {
       icon: Clapperboard,
-      title: "Film & Movie Production",
-      desc: "From story development and pre-production through filming and post-production, we create cinematic projects built around powerful visual storytelling.",
+      title: "Film Production",
+      desc: "Your script tells us what happens. We help the audience feel it. From casting to the final cut, we build each scene around the story you want to tell.",
       img: "/img/details-3.webp",
     },
     {
       icon: Star,
       title: "Celebrity & Talent Management",
-      desc: "Creative collaborations, appearances, campaigns, productions, and talent opportunities managed with a professional and strategic approach.",
+      desc: "What do you want to be known for next? We shape your artist portfolio and manage bookings, appearances, and brand partnerships that fit your ambitions.",
       img: "/img/tp-2.webp",
     },
     {
       icon: Sparkles,
       title: "Entertainment Production",
-      desc: "Artists, brands, music, film, and culture — connected through original concepts and high-quality production.",
+      desc: "Bring artists and brands together around something worth watching. We develop and produce original shows, live performances, and entertainment specials that give audiences a reason to tune in.",
       img: "/img/bd-2.webp",
     },
   ];
@@ -442,8 +398,8 @@ export default function Banner() {
             viewport={{ once: true, margin: "-80px" }}
             className="max-w-2xl mb-14"
           >
-            <p className="text-sm tracking-widest text-red-600 font-semibold uppercase mb-3">What We Produce</p>
-            <h3 className="text-3xl md:text-4xl font-bold">Every format. One creative vision.</h3>
+            <p className="text-sm tracking-widest text-red-600 font-semibold uppercase mb-3">DOTCAM PRODUCTIONS</p>
+            <h3 className="text-3xl md:text-4xl font-bold">What will you make them feel?</h3>
           </motion.div>
 
           <motion.div
@@ -454,35 +410,21 @@ export default function Banner() {
           >
             <ProductionsShowcase items={productions} />
           </motion.div>
-        </div>
-      </section>
 
-      {/* Gallery — film strip contact sheet */}
-      <section className="py-14 md:py-18 overflow-hidden">
-        <div className="container mx-auto px-6">
           <motion.div
             variants={fadeUp}
             initial="hidden"
             whileInView="show"
             viewport={{ once: true, margin: "-80px" }}
-            className="flex items-end justify-between mb-8 flex-wrap gap-4"
+            className="mt-12"
           >
-            <div>
-              <p className="text-sm tracking-widest text-red-600 font-semibold uppercase mb-2">Selected Work</p>
-              <h3 className="text-3xl md:text-4xl font-bold">On Set & On Screen</h3>
-            </div>
-            <p className="text-sm text-neutral-500">Swipe or scroll to browse the reel →</p>
+            <Link
+              href="/contact"
+              className="inline-flex items-center gap-2 bg-red-600 text-white px-7 py-3 rounded-full font-semibold hover:bg-red-700 transition"
+            >
+              Start Your Project <ArrowRight size={18} />
+            </Link>
           </motion.div>
-
-          <FilmStripGallery
-            items={[
-              { src: "/img/details-2.webp", alt: "Dotcam Productions music video", label: "Music Video" },
-              { src: "/img/sp-f-1.webp", alt: "Dotcam Productions studio", label: "Studio" },
-              { src: "/img/details-3.webp", alt: "Dotcam Productions film", label: "Film" },
-              { src: "/img/tp-2.webp", alt: "Dotcam Productions talent", label: "Talent" },
-              { src: "/img/bd-2.webp", alt: "Dotcam Productions entertainment", label: "Entertainment" },
-            ]}
-          />
         </div>
       </section>
 
